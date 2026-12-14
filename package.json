@@ -23,8 +23,7 @@
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
     "preversion": "npm test",
-    "test": "jest",
-    "setup:examples": "yalc publish && cd examples/ && yalc add @dimkl/events && npm i && cd ../ && yalc push"
+    "test": "jest"
   },
   "author": "",
   "license": "ISC",
@@ -32,9 +31,8 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^20.19.25",
     "rimraf": "^6.1.3",
-    "ts-jest": "^29.4.6",
-    "typescript": "^5.9",
-    "yalc": "^1.0.0-pre.53"
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=20.19.6"

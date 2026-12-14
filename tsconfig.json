@@ -1,17 +1,26 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "pretty": true,
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "outDir": "./dist",
+    "rootDir": "./src",
+
     "strict": true,
-    "target": "ES2019",
-    "noErrorTruncation": true,
-    "experimentalDecorators": true,
-    "outDir": "./dist/",
-    "moduleResolution": "node",
     "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
     "declaration": true,
+    "declarationMap": true,
     "sourceMap": true,
-    "module": "commonjs"
+
+    "experimentalDecorators": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+
+    "pretty": true,
+    "noErrorTruncation": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*"]
 }
