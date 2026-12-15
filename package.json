@@ -1,6 +1,6 @@
 {
   "name": "@dimkl/events",
-  "version": "3.0.5",
+  "version": "3.1.0",
   "description": "Minimal events register library",
   "keywords": [
     "event",
