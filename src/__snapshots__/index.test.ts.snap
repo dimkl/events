@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`index verified exports of module 1`] = `
+exports[`index > verified exports of module 1`] = `
 [
   "CustomEvent",
   "EventBus",

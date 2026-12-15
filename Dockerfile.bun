@@ -1,5 +1,5 @@
 FROM oven/bun:latest
-COPY package-lock.json package.json jest.config.js tsconfig.json ./
+COPY package-lock.json package.json vitest.config.ts tsconfig.json ./
 RUN bun install
 COPY src/ src/
 ENTRYPOINT [ "bun", "test" ]

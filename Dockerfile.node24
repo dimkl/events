@@ -1,0 +1,5 @@
+FROM node:24-alpine
+COPY package-lock.json package.json vitest.config.ts tsconfig.json ./
+RUN npm i
+COPY src/ src/
+ENTRYPOINT [ "npm", "test" ]

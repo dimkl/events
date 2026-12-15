@@ -1,8 +1,8 @@
 version: "3.9"
 services:
-  node20:
+  node24:
     build:
-      dockerfile: Dockerfile.node20
+      dockerfile: Dockerfile.node24
   node22:
     build:
       dockerfile: Dockerfile.node22

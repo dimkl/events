@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from "vitest";
 import { on, dispatch } from "./core";
 import { EventBus, globalEventBus } from "./eventBus";
 import { CustomEvent } from "./customEvent";
@@ -35,7 +36,7 @@ declare global {
 describe("core", () => {
   describe("@on()", () => {
     test("listen events (implicitly)", () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
       class Example {
         @on()
         static eventA() {
@@ -69,7 +70,7 @@ describe("core", () => {
     });
 
     test("listen events (explicitly)", () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
       class Example {
         @on({ eventName: "eventA" })
         static eventA() {
@@ -103,7 +104,7 @@ describe("core", () => {
     });
 
     test("listen event once", () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
       class Example {
         @on({ once: true })
         static eventA() {
@@ -141,7 +142,7 @@ describe("core", () => {
     });
 
     test("listen event debounced", async () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
       class Example {
         @on({ debounceMs: 1 })
         static eventA() {
@@ -186,9 +187,9 @@ describe("core", () => {
     });
 
     test("listen event errorHandler", async () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
-      const errorHandlerSpy = jest.fn(() => { });
-      const errorSpy = jest.fn(() => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
+      const errorHandlerSpy = vi.fn(() => { });
+      const errorSpy = vi.fn(() => { });
 
       class Example {
         @on({ errorHandler: errorHandlerSpy })
@@ -234,7 +235,7 @@ describe("core", () => {
     test("listen event on different eventBus", () => {
       const eventBus = new EventBus();
 
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
       class Example {
         @on({ eventName: "eventA", eventBus })
         static eventA() {
@@ -277,7 +278,7 @@ describe("core", () => {
     test.todo("listen event on debounced once with different eventBus");
 
     test("listen events (on class)", () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
 
       @on()
       class Example {
@@ -310,7 +311,7 @@ describe("core", () => {
     });
 
     test("listen events (on method)", () => {
-      const listenerSpy = jest.fn((_evt: string) => { });
+      const listenerSpy = vi.fn((_evt: string) => { });
       class Example {
         @on()
         eventA() {
@@ -370,7 +371,7 @@ describe("core", () => {
         }
       }
 
-      const dispatcherSpy = jest.fn();
+      const dispatcherSpy = vi.fn();
       globalEventBus.addEventListener("example:eventA", dispatcherSpy);
       globalEventBus.addEventListener("example:eventB", dispatcherSpy);
       globalEventBus.addEventListener("exampleb:eventA", dispatcherSpy);
@@ -422,7 +423,7 @@ describe("core", () => {
         }
       }
 
-      const dispatcherSpy = jest.fn();
+      const dispatcherSpy = vi.fn();
       globalEventBus.addEventListener("eventA", dispatcherSpy);
       globalEventBus.addEventListener("eventB", dispatcherSpy);
       globalEventBus.addEventListener("eventC", dispatcherSpy);
@@ -475,13 +476,13 @@ describe("core", () => {
         }
       }
 
-      const globalDispatcherSpy = jest.fn();
+      const globalDispatcherSpy = vi.fn();
       globalEventBus.addEventListener("eventA", globalDispatcherSpy);
       globalEventBus.addEventListener("eventB", globalDispatcherSpy);
       globalEventBus.addEventListener("exampleb:eventA", globalDispatcherSpy);
       globalEventBus.addEventListener("exampleb:eventB", globalDispatcherSpy);
 
-      const dispatcherSpy = jest.fn();
+      const dispatcherSpy = vi.fn();
       eventBus.addEventListener("eventA", dispatcherSpy);
       eventBus.addEventListener("eventB", dispatcherSpy);
       eventBus.addEventListener("exampleb:eventA", dispatcherSpy);
@@ -536,7 +537,7 @@ describe("core", () => {
         }
       }
 
-      const dispatcherSpy = jest.fn();
+      const dispatcherSpy = vi.fn();
       globalEventBus.addEventListener("example:eventA", dispatcherSpy);
       globalEventBus.addEventListener("example:eventB", dispatcherSpy);
       globalEventBus.addEventListener("exampleb:eventA", dispatcherSpy);
@@ -588,7 +589,7 @@ describe("core", () => {
         }
       }
 
-      const dispatcherSpy = jest.fn();
+      const dispatcherSpy = vi.fn();
       globalEventBus.addEventListener("example:eventA", dispatcherSpy);
       globalEventBus.addEventListener("example:eventB", dispatcherSpy);
       globalEventBus.addEventListener("exampleb:eventA", dispatcherSpy);
@@ -626,7 +627,7 @@ describe("core", () => {
         helperMethod() { }
       }
 
-      const dispatcherSpy = jest.fn();
+      const dispatcherSpy = vi.fn();
       globalEventBus.addEventListener("eventA", dispatcherSpy);
 
       expect(dispatcherSpy).not.toHaveBeenCalled();
