@@ -12,7 +12,7 @@ npm install @dimkl/events
 
 ## Requirements & limitations
 
-- node >= 20
+- node >= 22
 - typescript decorators support enabled in tsconfig using `"experimentalDecorators": true`
 
 ## Usage
