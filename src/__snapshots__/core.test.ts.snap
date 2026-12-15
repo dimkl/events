@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`core @on() listen event debounced 1`] = `
+exports[`core > @on() > listen event debounced 1`] = `
 [
   [
     "res example:eventB",
@@ -29,7 +29,7 @@ exports[`core @on() listen event debounced 1`] = `
 ]
 `;
 
-exports[`core @on() listen event errorHandler 1`] = `
+exports[`core > @on() > listen event errorHandler 1`] = `
 [
   [
     "res example:eventA",
@@ -37,7 +37,7 @@ exports[`core @on() listen event errorHandler 1`] = `
 ]
 `;
 
-exports[`core @on() listen event errorHandler 2`] = `
+exports[`core > @on() > listen event errorHandler 2`] = `
 [
   [
     [Error: err example:eventB],
@@ -48,7 +48,7 @@ exports[`core @on() listen event errorHandler 2`] = `
 ]
 `;
 
-exports[`core @on() listen event on different eventBus 1`] = `
+exports[`core > @on() > listen event on different eventBus 1`] = `
 [
   [
     "res example:eventB",
@@ -59,7 +59,7 @@ exports[`core @on() listen event on different eventBus 1`] = `
 ]
 `;
 
-exports[`core @on() listen event on different eventBus 2`] = `
+exports[`core > @on() > listen event on different eventBus 2`] = `
 [
   [
     "res eventA",
@@ -70,7 +70,7 @@ exports[`core @on() listen event on different eventBus 2`] = `
 ]
 `;
 
-exports[`core @on() listen event once 1`] = `
+exports[`core > @on() > listen event once 1`] = `
 [
   [
     "res example:eventA",
@@ -93,7 +93,7 @@ exports[`core @on() listen event once 1`] = `
 ]
 `;
 
-exports[`core @on() listen events (explicitly) 1`] = `
+exports[`core > @on() > listen events (explicitly) 1`] = `
 [
   [
     "res eventA",
@@ -110,7 +110,7 @@ exports[`core @on() listen events (explicitly) 1`] = `
 ]
 `;
 
-exports[`core @on() listen events (implicitly) 1`] = `
+exports[`core > @on() > listen events (implicitly) 1`] = `
 [
   [
     "res example:eventA",
@@ -127,7 +127,7 @@ exports[`core @on() listen events (implicitly) 1`] = `
 ]
 `;
 
-exports[`core @on() listen events (on class) 1`] = `
+exports[`core > @on() > listen events (on class) 1`] = `
 [
   [
     "res example:eventA",
@@ -144,7 +144,7 @@ exports[`core @on() listen events (on class) 1`] = `
 ]
 `;
 
-exports[`core @on() listen events (on method) 1`] = `
+exports[`core > @on() > listen events (on method) 1`] = `
 [
   [
     "res example:eventA",
